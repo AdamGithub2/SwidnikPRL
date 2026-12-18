@@ -1,0 +1,837 @@
+{
+  "road_sw_ne": {
+    "w": 128,
+    "h": 64,
+    "file": "assets/sprites/road_sw_ne.png"
+  },
+  "road_nw_se": {
+    "w": 128,
+    "h": 64,
+    "file": "assets/sprites/road_nw_se.png"
+  },
+  "road_cross": {
+    "w": 128,
+    "h": 64,
+    "file": "assets/sprites/road_cross.png"
+  },
+  "road_t_no_nw": {
+    "w": 128,
+    "h": 64,
+    "file": "assets/sprites/road_t_no_nw.png"
+  },
+  "road_t_no_ne": {
+    "w": 128,
+    "h": 64,
+    "file": "assets/sprites/road_t_no_ne.png"
+  },
+  "road_t_no_sw": {
+    "w": 128,
+    "h": 64,
+    "file": "assets/sprites/road_t_no_sw.png"
+  },
+  "road_t_no_se": {
+    "w": 128,
+    "h": 64,
+    "file": "assets/sprites/road_t_no_se.png"
+  },
+  "road_c_sw_se": {
+    "w": 128,
+    "h": 64,
+    "file": "assets/sprites/road_c_sw_se.png"
+  },
+  "road_c_nw_ne": {
+    "w": 128,
+    "h": 64,
+    "file": "assets/sprites/road_c_nw_ne.png"
+  },
+  "road_c_nw_sw": {
+    "w": 128,
+    "h": 64,
+    "file": "assets/sprites/road_c_nw_sw.png"
+  },
+  "road_c_ne_se": {
+    "w": 128,
+    "h": 64,
+    "file": "assets/sprites/road_c_ne_se.png"
+  },
+  "road_crosswalk": {
+    "w": 128,
+    "h": 64,
+    "file": "assets/sprites/road_crosswalk.png"
+  },
+  "road_busstop": {
+    "w": 128,
+    "h": 66,
+    "file": "assets/sprites/road_busstop.png"
+  },
+  "road_lamp": {
+    "w": 128,
+    "h": 66,
+    "file": "assets/sprites/road_lamp.png"
+  },
+  "pub_school": {
+    "w": 256,
+    "h": 164,
+    "file": "assets/sprites/pub_school.png"
+  },
+  "pub_hospital": {
+    "w": 371,
+    "h": 272,
+    "file": "assets/sprites/pub_hospital.png"
+  },
+  "pub_police": {
+    "w": 256,
+    "h": 155,
+    "file": "assets/sprites/pub_police.png"
+  },
+  "pub_cityhall": {
+    "w": 371,
+    "h": 307,
+    "file": "assets/sprites/pub_cityhall.png"
+  },
+  "house_a1": {
+    "w": 122,
+    "h": 93,
+    "file": "assets/sprites/house_a1.png"
+  },
+  "house_a2": {
+    "w": 122,
+    "h": 107,
+    "file": "assets/sprites/house_a2.png"
+  },
+  "house_a3": {
+    "w": 122,
+    "h": 97,
+    "file": "assets/sprites/house_a3.png"
+  },
+  "house_a4": {
+    "w": 122,
+    "h": 107,
+    "file": "assets/sprites/house_a4.png"
+  },
+  "house_b1": {
+    "w": 122,
+    "h": 90,
+    "file": "assets/sprites/house_b1.png"
+  },
+  "house_b2": {
+    "w": 122,
+    "h": 94,
+    "file": "assets/sprites/house_b2.png"
+  },
+  "house_b3": {
+    "w": 122,
+    "h": 104,
+    "file": "assets/sprites/house_b3.png"
+  },
+  "house_b4": {
+    "w": 122,
+    "h": 98,
+    "file": "assets/sprites/house_b4.png"
+  },
+  "shop_sam": {
+    "w": 128,
+    "h": 96,
+    "file": "assets/sprites/shop_sam.png"
+  },
+  "shop_pewex": {
+    "w": 128,
+    "h": 100,
+    "file": "assets/sprites/shop_pewex.png"
+  },
+  "shop_bakery": {
+    "w": 122,
+    "h": 97,
+    "file": "assets/sprites/shop_bakery.png"
+  },
+  "shop_mall": {
+    "w": 243,
+    "h": 226,
+    "file": "assets/sprites/shop_mall.png"
+  },
+  "ind_brick": {
+    "w": 256,
+    "h": 245,
+    "file": "assets/sprites/ind_brick.png"
+  },
+  "ind_factory": {
+    "w": 384,
+    "h": 359,
+    "file": "assets/sprites/ind_factory.png"
+  },
+  "ind_chemical": {
+    "w": 384,
+    "h": 304,
+    "file": "assets/sprites/ind_chemical.png"
+  },
+  "ind_power": {
+    "w": 384,
+    "h": 330,
+    "file": "assets/sprites/ind_power.png"
+  },
+  "block_tower": {
+    "w": 236,
+    "h": 352,
+    "file": "assets/sprites/block_tower.png"
+  },
+  "block_long4": {
+    "w": 304,
+    "h": 243,
+    "file": "assets/sprites/block_long4.png"
+  },
+  "block_long8": {
+    "w": 312,
+    "h": 374,
+    "file": "assets/sprites/block_long8.png"
+  },
+  "block_mid4": {
+    "w": 290,
+    "h": 270,
+    "file": "assets/sprites/block_mid4.png"
+  },
+  "ped_se_0": {
+    "w": 13,
+    "h": 22,
+    "file": "assets/sprites/ped_se_0.png"
+  },
+  "ped_se_1": {
+    "w": 9,
+    "h": 22,
+    "file": "assets/sprites/ped_se_1.png"
+  },
+  "ped_se_2": {
+    "w": 13,
+    "h": 22,
+    "file": "assets/sprites/ped_se_2.png"
+  },
+  "ped_se_3": {
+    "w": 12,
+    "h": 22,
+    "file": "assets/sprites/ped_se_3.png"
+  },
+  "ped_se_4": {
+    "w": 8,
+    "h": 22,
+    "file": "assets/sprites/ped_se_4.png"
+  },
+  "ped_se_5": {
+    "w": 13,
+    "h": 22,
+    "file": "assets/sprites/ped_se_5.png"
+  },
+  "ped_sw_0": {
+    "w": 13,
+    "h": 22,
+    "file": "assets/sprites/ped_sw_0.png"
+  },
+  "ped_sw_1": {
+    "w": 10,
+    "h": 22,
+    "file": "assets/sprites/ped_sw_1.png"
+  },
+  "ped_sw_2": {
+    "w": 13,
+    "h": 22,
+    "file": "assets/sprites/ped_sw_2.png"
+  },
+  "ped_sw_3": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped_sw_3.png"
+  },
+  "ped_sw_4": {
+    "w": 13,
+    "h": 22,
+    "file": "assets/sprites/ped_sw_4.png"
+  },
+  "ped_sw_5": {
+    "w": 13,
+    "h": 22,
+    "file": "assets/sprites/ped_sw_5.png"
+  },
+  "ped_ne_0": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped_ne_0.png"
+  },
+  "ped_ne_1": {
+    "w": 9,
+    "h": 22,
+    "file": "assets/sprites/ped_ne_1.png"
+  },
+  "ped_ne_2": {
+    "w": 12,
+    "h": 22,
+    "file": "assets/sprites/ped_ne_2.png"
+  },
+  "ped_ne_3": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped_ne_3.png"
+  },
+  "ped_ne_4": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped_ne_4.png"
+  },
+  "ped_ne_5": {
+    "w": 12,
+    "h": 22,
+    "file": "assets/sprites/ped_ne_5.png"
+  },
+  "ped_nw_0": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped_nw_0.png"
+  },
+  "ped_nw_1": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped_nw_1.png"
+  },
+  "ped_nw_2": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped_nw_2.png"
+  },
+  "ped_nw_3": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped_nw_3.png"
+  },
+  "ped_nw_4": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped_nw_4.png"
+  },
+  "ped_nw_5": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped_nw_5.png"
+  },
+  "pierzeja_1": {
+    "w": 128,
+    "h": 132,
+    "file": "assets/sprites/pierzeja_1.png"
+  },
+  "pierzeja_2": {
+    "w": 128,
+    "h": 138,
+    "file": "assets/sprites/pierzeja_2.png"
+  },
+  "pierzeja_3": {
+    "w": 128,
+    "h": 138,
+    "file": "assets/sprites/pierzeja_3.png"
+  },
+  "pierzeja_4": {
+    "w": 128,
+    "h": 131,
+    "file": "assets/sprites/pierzeja_4.png"
+  },
+  "pierzeja_5": {
+    "w": 128,
+    "h": 135,
+    "file": "assets/sprites/pierzeja_5.png"
+  },
+  "pierzeja_6": {
+    "w": 128,
+    "h": 136,
+    "file": "assets/sprites/pierzeja_6.png"
+  },
+  "pierzeja_7": {
+    "w": 128,
+    "h": 133,
+    "file": "assets/sprites/pierzeja_7.png"
+  },
+  "pierzeja_8": {
+    "w": 128,
+    "h": 137,
+    "file": "assets/sprites/pierzeja_8.png"
+  },
+  "car_ambulance_se": {
+    "w": 42,
+    "h": 35,
+    "file": "assets/sprites/car_ambulance_se.png"
+  },
+  "car_ambulance_sw": {
+    "w": 42,
+    "h": 35,
+    "file": "assets/sprites/car_ambulance_sw.png"
+  },
+  "car_ambulance_ne": {
+    "w": 42,
+    "h": 31,
+    "file": "assets/sprites/car_ambulance_ne.png"
+  },
+  "car_ambulance_nw": {
+    "w": 42,
+    "h": 31,
+    "file": "assets/sprites/car_ambulance_nw.png"
+  },
+  "car_police_se": {
+    "w": 38,
+    "h": 23,
+    "file": "assets/sprites/car_police_se.png"
+  },
+  "car_police_sw": {
+    "w": 38,
+    "h": 23,
+    "file": "assets/sprites/car_police_sw.png"
+  },
+  "car_police_ne": {
+    "w": 38,
+    "h": 22,
+    "file": "assets/sprites/car_police_ne.png"
+  },
+  "car_police_nw": {
+    "w": 38,
+    "h": 22,
+    "file": "assets/sprites/car_police_nw.png"
+  },
+  "car_fire_se": {
+    "w": 48,
+    "h": 38,
+    "file": "assets/sprites/car_fire_se.png"
+  },
+  "car_fire_sw": {
+    "w": 48,
+    "h": 38,
+    "file": "assets/sprites/car_fire_sw.png"
+  },
+  "car_fire_ne": {
+    "w": 48,
+    "h": 37,
+    "file": "assets/sprites/car_fire_ne.png"
+  },
+  "car_fire_nw": {
+    "w": 48,
+    "h": 37,
+    "file": "assets/sprites/car_fire_nw.png"
+  },
+  "car_red_se": {
+    "w": 34,
+    "h": 24,
+    "file": "assets/sprites/car_red_se.png"
+  },
+  "car_red_sw": {
+    "w": 34,
+    "h": 23,
+    "file": "assets/sprites/car_red_sw.png"
+  },
+  "car_red_ne": {
+    "w": 34,
+    "h": 21,
+    "file": "assets/sprites/car_red_ne.png"
+  },
+  "car_red_nw": {
+    "w": 34,
+    "h": 21,
+    "file": "assets/sprites/car_red_nw.png"
+  },
+  "car_yellow_se": {
+    "w": 38,
+    "h": 22,
+    "file": "assets/sprites/car_yellow_se.png"
+  },
+  "car_yellow_sw": {
+    "w": 38,
+    "h": 22,
+    "file": "assets/sprites/car_yellow_sw.png"
+  },
+  "car_yellow_ne": {
+    "w": 38,
+    "h": 21,
+    "file": "assets/sprites/car_yellow_ne.png"
+  },
+  "car_yellow_nw": {
+    "w": 38,
+    "h": 21,
+    "file": "assets/sprites/car_yellow_nw.png"
+  },
+  "car_blue_se": {
+    "w": 38,
+    "h": 25,
+    "file": "assets/sprites/car_blue_se.png"
+  },
+  "car_blue_sw": {
+    "w": 38,
+    "h": 25,
+    "file": "assets/sprites/car_blue_sw.png"
+  },
+  "car_blue_ne": {
+    "w": 38,
+    "h": 21,
+    "file": "assets/sprites/car_blue_ne.png"
+  },
+  "car_blue_nw": {
+    "w": 38,
+    "h": 21,
+    "file": "assets/sprites/car_blue_nw.png"
+  },
+  "car_white_se": {
+    "w": 38,
+    "h": 27,
+    "file": "assets/sprites/car_white_se.png"
+  },
+  "car_white_sw": {
+    "w": 38,
+    "h": 27,
+    "file": "assets/sprites/car_white_sw.png"
+  },
+  "car_white_ne": {
+    "w": 38,
+    "h": 23,
+    "file": "assets/sprites/car_white_ne.png"
+  },
+  "car_white_nw": {
+    "w": 38,
+    "h": 23,
+    "file": "assets/sprites/car_white_nw.png"
+  },
+  "car_green_se": {
+    "w": 38,
+    "h": 24,
+    "file": "assets/sprites/car_green_se.png"
+  },
+  "car_green_sw": {
+    "w": 38,
+    "h": 24,
+    "file": "assets/sprites/car_green_sw.png"
+  },
+  "car_green_ne": {
+    "w": 38,
+    "h": 23,
+    "file": "assets/sprites/car_green_ne.png"
+  },
+  "car_green_nw": {
+    "w": 38,
+    "h": 23,
+    "file": "assets/sprites/car_green_nw.png"
+  },
+  "ped2_se_0": {
+    "w": 12,
+    "h": 22,
+    "file": "assets/sprites/ped2_se_0.png"
+  },
+  "ped2_se_1": {
+    "w": 10,
+    "h": 22,
+    "file": "assets/sprites/ped2_se_1.png"
+  },
+  "ped2_se_2": {
+    "w": 12,
+    "h": 22,
+    "file": "assets/sprites/ped2_se_2.png"
+  },
+  "ped2_se_3": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped2_se_3.png"
+  },
+  "ped2_se_4": {
+    "w": 10,
+    "h": 22,
+    "file": "assets/sprites/ped2_se_4.png"
+  },
+  "ped2_se_5": {
+    "w": 12,
+    "h": 22,
+    "file": "assets/sprites/ped2_se_5.png"
+  },
+  "ped2_sw_0": {
+    "w": 12,
+    "h": 22,
+    "file": "assets/sprites/ped2_sw_0.png"
+  },
+  "ped2_sw_1": {
+    "w": 10,
+    "h": 22,
+    "file": "assets/sprites/ped2_sw_1.png"
+  },
+  "ped2_sw_2": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped2_sw_2.png"
+  },
+  "ped2_sw_3": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped2_sw_3.png"
+  },
+  "ped2_sw_4": {
+    "w": 12,
+    "h": 22,
+    "file": "assets/sprites/ped2_sw_4.png"
+  },
+  "ped2_sw_5": {
+    "w": 12,
+    "h": 22,
+    "file": "assets/sprites/ped2_sw_5.png"
+  },
+  "ped2_ne_0": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped2_ne_0.png"
+  },
+  "ped2_ne_1": {
+    "w": 9,
+    "h": 22,
+    "file": "assets/sprites/ped2_ne_1.png"
+  },
+  "ped2_ne_2": {
+    "w": 12,
+    "h": 22,
+    "file": "assets/sprites/ped2_ne_2.png"
+  },
+  "ped2_ne_3": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped2_ne_3.png"
+  },
+  "ped2_ne_4": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped2_ne_4.png"
+  },
+  "ped2_ne_5": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped2_ne_5.png"
+  },
+  "ped2_nw_0": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped2_nw_0.png"
+  },
+  "ped2_nw_1": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped2_nw_1.png"
+  },
+  "ped2_nw_2": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped2_nw_2.png"
+  },
+  "ped2_nw_3": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped2_nw_3.png"
+  },
+  "ped2_nw_4": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped2_nw_4.png"
+  },
+  "ped2_nw_5": {
+    "w": 11,
+    "h": 22,
+    "file": "assets/sprites/ped2_nw_5.png"
+  },
+  "pub_clinic": {
+    "w": 244,
+    "h": 155,
+    "file": "assets/sprites/pub_clinic.png"
+  },
+  "pub_firestation": {
+    "w": 256,
+    "h": 213,
+    "file": "assets/sprites/pub_firestation.png"
+  },
+  "rec_park": {
+    "w": 256,
+    "h": 170,
+    "file": "assets/sprites/rec_park.png"
+  },
+  "rec_cinema": {
+    "w": 244,
+    "h": 177,
+    "file": "assets/sprites/rec_cinema.png"
+  },
+  "pub_kindergarten": {
+    "w": 244,
+    "h": 174,
+    "file": "assets/sprites/pub_kindergarten.png"
+  },
+  "pub_nursery": {
+    "w": 244,
+    "h": 161,
+    "file": "assets/sprites/pub_nursery.png"
+  },
+  "rec_zoo": {
+    "w": 512,
+    "h": 304,
+    "file": "assets/sprites/rec_zoo.png"
+  },
+  "shop_shoes": {
+    "w": 128,
+    "h": 102,
+    "file": "assets/sprites/shop_shoes.png"
+  },
+  "shop_clothes": {
+    "w": 128,
+    "h": 122,
+    "file": "assets/sprites/shop_clothes.png"
+  },
+  "shop_pet": {
+    "w": 128,
+    "h": 101,
+    "file": "assets/sprites/shop_pet.png"
+  },
+  "shop_vet": {
+    "w": 128,
+    "h": 117,
+    "file": "assets/sprites/shop_vet.png"
+  },
+  "block_tower_sw": {
+    "w": 248,
+    "h": 280,
+    "file": "assets/sprites/block_tower_sw.png"
+  },
+  "block_long4_sw": {
+    "w": 304,
+    "h": 220,
+    "file": "assets/sprites/block_long4_sw.png"
+  },
+  "shop_targ": {
+    "w": 376,
+    "h": 198,
+    "file": "assets/sprites/shop_targ.png"
+  },
+  "shop_gielda": {
+    "w": 376,
+    "h": 210,
+    "file": "assets/sprites/shop_gielda.png"
+  },
+  "shop_ryby": {
+    "w": 128,
+    "h": 98,
+    "file": "assets/sprites/shop_ryby.png"
+  },
+  "shop_sport": {
+    "w": 128,
+    "h": 110,
+    "file": "assets/sprites/shop_sport.png"
+  },
+  "shop_budowlane": {
+    "w": 128,
+    "h": 107,
+    "file": "assets/sprites/shop_budowlane.png"
+  },
+  "shop_metale": {
+    "w": 128,
+    "h": 100,
+    "file": "assets/sprites/shop_metale.png"
+  },
+  "rec_stadion": {
+    "w": 512,
+    "h": 314,
+    "file": "assets/sprites/rec_stadion.png"
+  },
+  "pub_kosciol": {
+    "w": 384,
+    "h": 333,
+    "file": "assets/sprites/pub_kosciol.png"
+  },
+  "rec_domkultury": {
+    "w": 384,
+    "h": 246,
+    "file": "assets/sprites/rec_domkultury.png"
+  },
+  "rec_basen": {
+    "w": 384,
+    "h": 233,
+    "file": "assets/sprites/rec_basen.png"
+  },
+  "gastro_restauracja": {
+    "w": 128,
+    "h": 139,
+    "file": "assets/sprites/gastro_restauracja.png"
+  },
+  "gastro_barmleczny": {
+    "w": 128,
+    "h": 108,
+    "file": "assets/sprites/gastro_barmleczny.png"
+  },
+  "gastro_kawiarnia": {
+    "w": 128,
+    "h": 131,
+    "file": "assets/sprites/gastro_kawiarnia.png"
+  },
+  "gastro_pizzeria": {
+    "w": 128,
+    "h": 130,
+    "file": "assets/sprites/gastro_pizzeria.png"
+  },
+  "ind_wysypisko": {
+    "w": 384,
+    "h": 205,
+    "file": "assets/sprites/ind_wysypisko.png"
+  },
+  "ind_oczyszczalnia": {
+    "w": 384,
+    "h": 205,
+    "file": "assets/sprites/ind_oczyszczalnia.png"
+  },
+  "ind_mpwik": {
+    "w": 384,
+    "h": 274,
+    "file": "assets/sprites/ind_mpwik.png"
+  },
+  "shop_cpn": {
+    "w": 384,
+    "h": 219,
+    "file": "assets/sprites/shop_cpn.png"
+  },
+  "pub_pks": {
+    "w": 384,
+    "h": 237,
+    "file": "assets/sprites/pub_pks.png"
+  },
+  "car_garbage_se": {
+    "w": 48,
+    "h": 38,
+    "file": "assets/sprites/car_garbage_se.png"
+  },
+  "car_garbage_sw": {
+    "w": 48,
+    "h": 38,
+    "file": "assets/sprites/car_garbage_sw.png"
+  },
+  "car_garbage_ne": {
+    "w": 48,
+    "h": 38,
+    "file": "assets/sprites/car_garbage_ne.png"
+  },
+  "car_garbage_nw": {
+    "w": 48,
+    "h": 38,
+    "file": "assets/sprites/car_garbage_nw.png"
+  },
+  "swidnik_aeroklub": {
+    "w": 512,
+    "h": 265,
+    "file": "assets/sprites/swidnik_aeroklub.png"
+  },
+  "swidnik_szkola_lotnicza": {
+    "w": 512,
+    "h": 267,
+    "file": "assets/sprites/swidnik_szkola_lotnicza.png"
+  },
+  "swidnik_motocykle": {
+    "w": 640,
+    "h": 323,
+    "file": "assets/sprites/swidnik_motocykle.png"
+  },
+  "swidnik_wsk": {
+    "w": 640,
+    "h": 327,
+    "file": "assets/sprites/swidnik_wsk.png"
+  },
+  "swidnik_lotnisko": {
+    "w": 640,
+    "h": 338,
+    "file": "assets/sprites/swidnik_lotnisko.png"
+  }
+}

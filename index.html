@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ŚWIDNIK TYCOON — Symulator Miasta PRL (1951–1989+)</title>
+  <link rel="stylesheet" href="styles.min.css" />
+</head>
+<body>
+  <div id="game-root">
+    <!-- Main Isometric Pixel-Art Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- TOP HUD BAR -->
+    <header id="top-bar" class="pixel-panel">
+      <div class="top-left">
+        <div class="city-badge" title="Kliknij, aby zmienić nazwę miasta">
+          <span class="badge-flag">🇵🇱</span>
+          <span id="city-name" contenteditable="true" spellcheck="false">ŚWIDNIK</span>
+        </div>
+        <div class="date-box">
+          <span id="date-display">STY 1951</span>
+          <div class="speed-controls">
+            <button class="speed-btn" data-speed="0" title="Pauza (Spacja)">⏸</button>
+            <button class="speed-btn active" data-speed="1" title="Normalna prędkość">▶</button>
+            <button class="speed-btn" data-speed="2" title="Szybko">⏩</button>
+            <button class="speed-btn" data-speed="4" title="Bardzo szybko">⏭</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-stats">
+        <div class="stat-pill" title="Budżet miasta (złotówki)">
+          <span class="stat-icon">💰</span>
+          <div>
+            <div class="stat-val" id="stat-money">25 000 zł</div>
+            <div class="stat-sub" id="stat-income">+0 zł/mies.</div>
+          </div>
+        </div>
+        <div class="stat-pill" title="Liczba mieszkańców / pojemność (2 os. na mieszkanie)">
+          <span class="stat-icon">👥</span>
+          <div>
+            <div class="stat-val" id="stat-pop">0</div>
+            <div class="stat-sub" id="stat-pop-cap">mieszkań: 0</div>
+          </div>
+        </div>
+        <div class="stat-pill" title="Materiały budowlane w magazynie (Cegielnia, Mat. Budowlane, Fabryki)">
+          <span class="stat-icon">🧱</span>
+          <div>
+            <div class="stat-val" id="stat-mat">0 t</div>
+            <div class="stat-sub" id="stat-mat-prod">+0 t/mies.</div>
+          </div>
+        </div>
+        <div class="stat-pill" title="Zaopatrzenie w żywność (Piekarnie, SAM, Targ, Bar Mleczny)">
+          <span class="stat-icon">🍞</span>
+          <div>
+            <div class="stat-val" id="stat-food">100%</div>
+            <div class="hud-minibar"><div id="stat-food-bar" class="hud-minibar-fill food" style="width:100%"></div></div>
+          </div>
+        </div>
+        <div class="stat-pill" title="Ręce do pracy / obsada zakładów i bezrobocie">
+          <span class="stat-icon">👷</span>
+          <div>
+            <div class="stat-val" id="stat-jobs">0 / 0</div>
+            <div class="hud-minibar"><div id="stat-jobs-bar" class="hud-minibar-fill admin" style="width:100%"></div></div>
+            <div class="stat-sub" id="stat-jobs-sub">obsada 100%</div>
+          </div>
+        </div>
+        <div class="stat-pill" title="Bilans energii elektrycznej (Elektrownie)">
+          <span class="stat-icon">⚡</span>
+          <div>
+            <div class="stat-val" id="stat-power">0 / 0</div>
+            <div class="stat-sub" id="stat-power-sub">MW</div>
+          </div>
+        </div>
+        <div class="stat-pill" title="Zadowolenie obywateli i Reputacja Prezydenta">
+          <span class="stat-icon" id="stat-happy-icon">🙂</span>
+          <div>
+            <div class="stat-val" id="stat-happy">75%</div>
+            <div class="stat-sub" id="stat-rep">rep. 75%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-grid" class="icon-btn" title="Pokaż/ukryj siatkę (G)"># Siatka</button>
+        <button id="btn-panel" class="icon-btn active" title="Panel zarządzania">📊 Urząd</button>
+        <button id="btn-advisor" class="icon-btn" title="Zapytaj Asystentkę o raport miasta">👩‍💼 Raport</button>
+        <button id="btn-music" class="icon-btn active" title="Włącz/wyłącz muzykę (menu.mp3)">🎵</button>
+        <button id="btn-mute" class="icon-btn active" title="Włącz/wyłącz dźwięki miasta i głos">🔊</button>
+        <button id="btn-cheats" class="icon-btn" title="Wpisz tajny kod (F9)">🔑 Kody</button>
+        <button id="btn-credits" class="icon-btn" title="O autorze i inne projekty">👤 Autor</button>
+        <button id="btn-save" class="icon-btn" title="Zapisz miasto w przeglądarce (autozapis też działa)">💾 Zapisz</button>
+        <button id="btn-export" class="icon-btn" title="Pobierz zapis miasta jako plik .json">📥</button>
+        <button id="btn-import" class="icon-btn" title="Wczytaj miasto z pliku .json">📤</button>
+        <input id="file-import" type="file" accept=".json,application/json" style="display:none" />
+        <button id="btn-reset" class="icon-btn danger" title="Nowe miasto">🗑️</button>
+      </div>
+    </header>
+
+    <!-- RIGHT MANAGEMENT PANEL -->
+    <aside id="manage-panel" class="pixel-panel">
+      <div class="panel-header">
+        <span>📊 ZARZĄDZANIE MIASTEM</span>
+        <button id="btn-close-panel" class="mini-btn">✕</button>
+      </div>
+
+      <div class="panel-tabs">
+        <button class="ptab-btn active" data-ptab="budget">💰 Budżet</button>
+        <button class="ptab-btn" data-ptab="balance">🎯 Plan</button>
+        <button class="ptab-btn" data-ptab="city">🌿 Miasto</button>
+        <button class="ptab-btn" data-ptab="contracts">🌍 Umowy</button>
+        <button class="ptab-btn" data-ptab="specs">🎓 Kadry</button>
+      </div>
+
+      <!-- TAB 1: BUDGET & INSPECT -->
+      <div class="ptab-pane active" id="ptab-budget">
+        <section class="panel-section">
+          <div class="section-title">PODATKI I BUDŻET</div>
+          <div class="tax-row">
+            <label for="tax-slider">Stawka podatku:</label>
+            <span id="tax-value" class="tax-badge">9%</span>
+          </div>
+          <input id="tax-slider" type="range" min="0" max="25" value="9" />
+          <div class="tax-hint" id="tax-hint">Umiarkowane podatki — obywatele zadowoleni.</div>
+
+          <div class="budget-table">
+            <div class="b-row"><span>Podatki od ludności</span><span id="b-tax-pop" class="pos">+0 zł</span></div>
+            <div class="b-row"><span>Handel i PEWEX</span><span id="b-tax-com" class="pos">+0 zł</span></div>
+            <div class="b-row"><span>Przemysł państwowy</span><span id="b-tax-ind" class="pos">+0 zł</span></div>
+            <div class="b-row"><span>Kontrakty zagraniczne</span><span id="b-contracts" class="pos">+0 zł</span></div>
+            <div class="b-row"><span>Bonus Urzędu Miasta</span><span id="b-bonus-hall" class="pos">+0%</span></div>
+            <div class="b-row divider"><span>Utrzymanie i płace</span><span id="b-upkeep" class="neg">-0 zł</span></div>
+            <div class="b-row"><span>Raty kredytów (NBP)</span><span id="b-loans" class="neg">-0 zł</span></div>
+            <div class="b-row total"><span>Bilans miesięczny</span><span id="b-net">+0 zł</span></div>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-title">🏦 KREDYT NBP (<span id="active-loans-count">0</span>/3)</div>
+          <div id="active-loans-list" class="loans-list"></div>
+          <div id="loan-offers-list" class="loan-offers"></div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-title">INSPEKCJA POLA</div>
+          <div id="inspect-box" class="inspect-box">
+            Kliknij dowolny budynek w trybie <b>🔍 Info</b>, aby otworzyć okno zarządzania (etaty, ceny, płace, pauza).
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 1B: 5-YEAR PLAN & BALANCE OVERVIEW -->
+      <div class="ptab-pane" id="ptab-balance">
+        <section class="panel-section">
+          <div class="section-title">🎯 PLAN 5-LETNI — <span id="plan-rank-badge">Osada Świdnik</span></div>
+          <div id="plan-card-box" class="plan-card"></div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-title">👷 RĘCE DO PRACY VS ETATY</div>
+          <div id="balance-workforce-box" class="help-box"></div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-title">🛒 RYNEK I BRANŻE (CO ZA DUŻO / ZA MAŁO)</div>
+          <div class="dim-note" style="margin-bottom:6px">
+            Zbyt wiele takich samych sklepów zmniejsza zysk z każdego z nich. Dbaj o różnorodność!
+          </div>
+          <div id="balance-market-list" class="balance-list"></div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-title">🏛️ POTRZEBY I INFRASTRUKTURA</div>
+          <div id="balance-infra-list" class="balance-list"></div>
+        </section>
+      </div>
+
+      <!-- TAB 2: CITY INDICATORS -->
+      <div class="ptab-pane" id="ptab-city">
+        <section class="panel-section">
+          <div class="section-title">GOSPODARKA I EKOLOGIA</div>
+
+          <div class="meter-row"><span>🍞 Zaopatrzenie w żywność</span><span id="m-food-val">100%</span></div>
+          <div class="meter-bar"><div id="m-food-fill" class="meter-fill food" style="width:100%"></div></div>
+
+          <div class="meter-row"><span>🌫️ Zanieczyszczenie (smog)</span><span id="m-poll-val">0%</span></div>
+          <div class="meter-bar"><div id="m-poll-fill" class="meter-fill poll" style="width:0%"></div></div>
+
+          <div class="meter-row"><span>🗑️ Odbiór śmieci (Wysypiska)</span><span id="m-waste-val">100%</span></div>
+          <div class="meter-bar"><div id="m-waste-fill" class="meter-fill waste" style="width:100%"></div></div>
+
+          <div class="meter-row"><span>🌳 Zieleń vs Industrializacja</span><span id="m-green-val">100%</span></div>
+          <div class="meter-bar"><div id="m-green-fill" class="meter-fill green" style="width:100%"></div></div>
+
+          <div class="meter-row"><span>👷 Obsada zakładów pracy</span><span id="m-staff-val">100%</span></div>
+          <div class="meter-bar"><div id="m-staff-fill" class="meter-fill admin" style="width:100%"></div></div>
+
+          <div id="city-alerts" class="city-alerts"></div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-title">USŁUGI PUBLICZNE</div>
+          <div class="meter-row"><span>🏫 Edukacja (Szkoły)</span><span id="m-edu-val">0%</span></div>
+          <div class="meter-bar"><div id="m-edu-fill" class="meter-fill edu" style="width:0%"></div></div>
+
+          <div class="meter-row"><span>🏥 Zdrowie (Szpitale)</span><span id="m-health-val">0%</span></div>
+          <div class="meter-bar"><div id="m-health-fill" class="meter-fill health" style="width:0%"></div></div>
+
+          <div class="meter-row"><span>🚓 Porządek (Komisariat/Straż)</span><span id="m-safety-val">0%</span></div>
+          <div class="meter-bar"><div id="m-safety-fill" class="meter-fill safety" style="width:0%"></div></div>
+
+          <div class="meter-row"><span>🏛️ Administracja (Urząd)</span><span id="m-admin-val">0%</span></div>
+          <div class="meter-bar"><div id="m-admin-fill" class="meter-fill admin" style="width:0%"></div></div>
+        </section>
+      </div>
+
+      <!-- TAB 3: FOREIGN CONTRACTS -->
+      <div class="ptab-pane" id="ptab-contracts">
+        <section class="panel-section">
+          <div class="help-box">
+            <b>Jak działają umowy?</b><br />
+            Wysyłasz co miesiąc <b>materiały budowlane 🧱</b> (z Cegielni/Fabryk), a w zamian dostajesz stałą <b>gotówkę 💰 co miesiąc</b>!
+            Wyższa cena = większy zysk, ale ryzyko zerwania umowy.<br />
+            <span id="contracts-mat-status" class="help-highlight">Magazyn: 0 t · Produkcja: +0 t/mies.</span>
+          </div>
+          <div class="section-title">AKTYWNE UMOWY (<span id="active-contracts-count">0</span>/2)</div>
+          <div id="active-contracts-list" class="contracts-list">
+            <div class="dim-note">Brak aktywnych kontraktów.</div>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-title-row">
+            <span class="section-title">OFERTY ZAGRANICZNE</span>
+            <button id="btn-refresh-contracts" class="mini-btn" title="Nowe oferty handlowe">↻</button>
+          </div>
+          <div id="contract-offers-list" class="contracts-list"></div>
+        </section>
+      </div>
+
+      <!-- TAB 4: UNIVERSITY / SPECIALISTS -->
+      <div class="ptab-pane" id="ptab-specs">
+        <section class="panel-section">
+          <div class="section-title">UCZELNIA I SPECJALIŚCI</div>
+          <div class="spec-summary">
+            Dostępna kadra: <b id="spec-total">6</b> specjalistów<br />
+            <span class="dim-note">
+              Przyciskami <b>− / +</b> bezpłatnie przesuwasz absolwentów między 3 działami, żeby wzmocnić wybrane bonusy miasta.
+              Buduj Szkoły/Uczelnie (+10), Urzędy (+6) i Domy Kultury (+6), aby mieć więcej kadry.
+            </span>
+          </div>
+
+          <div class="spec-card">
+            <div class="spec-head">
+              <span>🏗️ Inżynieria</span>
+              <div class="spec-ctrl">
+                <button class="mini-btn spec-btn" data-spec="eng" data-delta="-1">−</button>
+                <b id="spec-eng-val">2</b>
+                <button class="mini-btn spec-btn" data-spec="eng" data-delta="1">+</button>
+              </div>
+            </div>
+            <div class="spec-bonus" id="spec-eng-bonus">Produkcja materiałów +6%, koszt budowy -2%</div>
+          </div>
+
+          <div class="spec-card">
+            <div class="spec-head">
+              <span>🩺 Medycyna i Ekologia</span>
+              <div class="spec-ctrl">
+                <button class="mini-btn spec-btn" data-spec="med" data-delta="-1">−</button>
+                <b id="spec-med-val">2</b>
+                <button class="mini-btn spec-btn" data-spec="med" data-delta="1">+</button>
+              </div>
+            </div>
+            <div class="spec-bonus" id="spec-med-bonus">Wydajność szpitali +5%, redukcja smogu -3 pkt</div>
+          </div>
+
+          <div class="spec-card">
+            <div class="spec-head">
+              <span>💼 Ekonomia i Handel</span>
+              <div class="spec-ctrl">
+                <button class="mini-btn spec-btn" data-spec="econ" data-delta="-1">−</button>
+                <b id="spec-econ-val">2</b>
+                <button class="mini-btn spec-btn" data-spec="econ" data-delta="1">+</button>
+              </div>
+            </div>
+            <div class="spec-bonus" id="spec-econ-bonus">Zysk z handlu +4%, lepsze negocjacje kontraktów</div>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- ZOOM & CAMERA CONTROLS -->
+    <div id="camera-controls" class="pixel-panel">
+      <button id="btn-zoom-in" class="mini-btn" title="Przybliż (+)">＋</button>
+      <span id="zoom-label">100%</span>
+      <button id="btn-zoom-out" class="mini-btn" title="Oddal (-)">－</button>
+      <button id="btn-center" class="mini-btn" title="Wyśrodkuj kamerę (C)">⌖</button>
+    </div>
+
+    <!-- PRL NEWS TICKER -->
+    <div id="news-ticker" class="pixel-panel">
+      <span class="ticker-tag">DZIENNIK TV</span>
+      <span id="ticker-text">Witamy towarzyszu naczelniku! Wybuduj pierwszą drogę, elektrownię i osiedle mieszkaniowe.</span>
+    </div>
+
+    <!-- BOTTOM BUILD TOOLBAR -->
+    <footer id="build-bar" class="pixel-panel">
+      <div class="build-tabs" id="build-tabs">
+        <button class="tab-btn active" data-cat="roads">🛣️ Drogi</button>
+        <button class="tab-btn" data-cat="houses">🏠 Domki</button>
+        <button class="tab-btn" data-cat="pierzeje">🏘️ Pierzeje</button>
+        <button class="tab-btn" data-cat="blocks">🏢 Bloki</button>
+        <button class="tab-btn" data-cat="shops">🛒 Handel PRL</button>
+        <button class="tab-btn" data-cat="gastro">🍽️ Gastro</button>
+        <button class="tab-btn" data-cat="industry">🏭 Przemysł</button>
+        <button class="tab-btn" data-cat="public">🏛️ Publiczne</button>
+        <button class="tab-btn" data-cat="recreation">🌳 Rozrywka</button>
+        <button class="tab-btn swidnik-tab" data-cat="swidnik">🚁 Świdnik</button>
+        <div class="tab-spacer"></div>
+        <button class="tool-btn" id="tool-inspect" data-tool="inspect" title="Inspekcja budynku (I)">🔍 Info</button>
+        <button class="tool-btn danger" id="tool-bulldoze" data-tool="bulldoze" title="Wyburz budynek lub drogę (B)">🚜 Wyburz</button>
+      </div>
+      <div class="build-items" id="build-items"></div>
+    </footer>
+
+    <!-- LOADING OVERLAY -->
+    <div id="loading-overlay">
+      <div class="loading-box pixel-panel">
+        <div class="loading-title">ŚWIDNIK TYCOON</div>
+        <div class="loading-author">autor: Adam Misiura</div>
+        <div class="loading-sub" id="loading-status">Wczytywanie grafik miasta...</div>
+        <div class="meter-bar"><div id="loading-fill" class="meter-fill admin" style="width:10%"></div></div>
+      </div>
+    </div>
+
+    <!-- ADVISOR DIALOG POPUP -->
+    <div id="advisor-popup" class="pixel-panel hidden">
+      <div class="advisor-portrait-wrap">
+        <img id="advisor-portrait" src="" alt="Asystentka Prezydenta" draggable="false" />
+        <div id="advisor-wave" class="advisor-wave">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="advisor-content">
+        <div class="advisor-top">
+          <span id="advisor-badge" class="advisor-badge">📋 ASYSTENTKA PREZYDENTA</span>
+          <button id="btn-close-advisor" class="mini-btn" title="Zamknij">✕</button>
+        </div>
+        <div id="advisor-text" class="advisor-text"></div>
+      </div>
+    </div>
+
+    <!-- CHEAT CODE MODAL -->
+    <div id="cheat-modal" class="modal-backdrop hidden">
+      <div class="cheat-box pixel-panel">
+        <div class="panel-header">
+          <span>🔑 TAJNE KODY PRL</span>
+          <button id="btn-close-cheat" class="mini-btn">✕</button>
+        </div>
+        <div class="cheat-body">
+          <div class="cheat-desc">Wpisz kod i naciśnij <b>Enter</b>:</div>
+          <div class="cheat-input-row">
+            <input id="cheat-input" type="text" placeholder="np. PRL100" autocomplete="off" spellcheck="false" />
+            <button id="btn-apply-cheat" class="icon-btn active">Użyj</button>
+          </div>
+          <div class="cheat-list">
+            <div><span class="cheat-code" data-code="PRL100">PRL100</span> — wywalone, piękne miasto ze wszystkim!</div>
+            <div><span class="cheat-code" data-code="KASA">KASA</span> — +100 000 zł do budżetu</div>
+            <div><span class="cheat-code" data-code="SYRENY">SYRENY</span> — wyślij karetkę, radiowóz i straż naraz</div>
+            <div><span class="cheat-code" data-code="PUSTO">PUSTO</span> — pusta mapa + 100 000 zł (sandbox)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUILDING MANAGEMENT MODAL -->
+    <div id="building-modal" class="modal-backdrop hidden">
+      <div class="bldg-modal-box pixel-panel">
+        <div class="panel-header">
+          <span id="bm-title">🏢 ZARZĄDZANIE BUDYNKIEM</span>
+          <button id="btn-close-bm" class="mini-btn">✕</button>
+        </div>
+        <div class="bm-body">
+          <div class="bm-top">
+            <div class="bm-preview-wrap">
+              <img id="bm-sprite" src="" alt="" draggable="false" />
+            </div>
+            <div class="bm-info">
+              <div id="bm-name" class="bm-name">Nazwa budynku</div>
+              <div id="bm-desc" class="bm-desc"></div>
+              <div id="bm-badges" class="bm-badges"></div>
+            </div>
+          </div>
+
+          <div class="bm-finance-grid">
+            <div class="bm-fin-card">
+              <div class="bm-fin-lbl">Przychód / mies.</div>
+              <div id="bm-income" class="bm-fin-val pos">+0 zł</div>
+            </div>
+            <div class="bm-fin-card">
+              <div class="bm-fin-lbl">Utrzymanie / mies.</div>
+              <div id="bm-upkeep" class="bm-fin-val neg">-0 zł</div>
+            </div>
+            <div class="bm-fin-card">
+              <div class="bm-fin-lbl">Bilans budynku</div>
+              <div id="bm-net" class="bm-fin-val">+0 zł</div>
+            </div>
+          </div>
+
+          <div id="bm-outputs" class="bm-outputs"></div>
+
+          <div class="bm-controls">
+            <div class="bm-controls-head">
+              <span>⚙️ USTAWIENIA OPCJONALNE <span class="dim-note">(domyślne 100% działają świetnie same)</span></span>
+              <button id="bm-reset" class="mini-btn" title="Przywróć domyślne 100%">↻ Domyślne</button>
+            </div>
+
+            <div id="bm-ctrl-staff" class="bm-slider-row">
+              <div class="bm-slider-head">
+                <label for="bm-staff-slider">👷 Zatrudnienie (etaty): <b id="bm-staff-detail">0 / 0</b></label>
+                <span id="bm-staff-val" class="tax-badge">100%</span>
+              </div>
+              <input id="bm-staff-slider" type="range" min="50" max="125" step="5" value="100" />
+              <div class="bm-slider-hint">Mniej etatów = mniejsze koszty i wolni pracownicy dla innych zakładów.</div>
+            </div>
+
+            <div id="bm-ctrl-price" class="bm-slider-row">
+              <div class="bm-slider-head">
+                <label id="bm-price-label" for="bm-price-slider">🏷️ Poziom cen</label>
+                <span id="bm-price-val" class="tax-badge">100%</span>
+              </div>
+              <input id="bm-price-slider" type="range" min="80" max="130" step="5" value="100" />
+              <div id="bm-price-hint" class="bm-slider-hint">Niższe ceny podnoszą nastroje, wyższe zwiększają zysk.</div>
+            </div>
+
+            <div id="bm-ctrl-wage" class="bm-slider-row">
+              <div class="bm-slider-head">
+                <label for="bm-wage-slider">💰 Stawki / Płace załogi</label>
+                <span id="bm-wage-val" class="tax-badge">100%</span>
+              </div>
+              <input id="bm-wage-slider" type="range" min="80" max="125" step="5" value="100" />
+              <div class="bm-slider-hint">Wyższe płace zwiększają wydajność i zadowolenie, niższe oszczędzają budżet.</div>
+            </div>
+          </div>
+
+          <div class="bm-footer">
+            <button id="bm-toggle-pause" class="icon-btn">⏸ Wstrzymaj działanie</button>
+            <button id="bm-demolish" class="icon-btn danger">🚜 Wyburz budynek</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTORICAL / RANDOM EVENT MODAL -->
+    <div id="event-modal" class="modal-backdrop hidden">
+      <div class="event-modal-box pixel-panel">
+        <div class="panel-header event-header">
+          <span id="ev-tag">📰 WYDARZENIE W ŚWIDNIKU</span>
+        </div>
+        <div class="ev-body">
+          <div id="ev-title" class="ev-title">Tytuł wydarzenia</div>
+          <div id="ev-desc" class="ev-desc">Opis wydarzenia...</div>
+          <div id="ev-choices" class="ev-choices"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUTHOR / CREDITS MODAL -->
+    <div id="credits-modal" class="modal-backdrop hidden">
+      <div class="credits-box pixel-panel">
+        <div class="panel-header">
+          <span>👤 O AUTORZE — ADAM MISIURA</span>
+          <button id="btn-close-credits" class="mini-btn">✕</button>
+        </div>
+        <div class="credits-body">
+          <div class="credits-hero">
+            <div class="credits-name">Adam Misiura</div>
+            <div class="credits-sub">Twórca gry <b>Świdnik Tycoon (PRL 1951–1989+)</b>.<br />Zobacz moje pozostałe projekty i gry:</div>
+          </div>
+          <div class="credits-links">
+            <a class="credits-link-card" href="https://plantiano.pl/" target="_blank" rel="noopener noreferrer">
+              <span class="cl-icon">🌱</span>
+              <span class="cl-info">
+                <b>Plantiano.pl</b>
+                <small>Aplikacja ogrodnicza</small>
+              </span>
+              <span class="cl-arrow">↗</span>
+            </a>
+            <a class="credits-link-card" href="https://adamgithub2.github.io/micrometropolis/" target="_blank" rel="noopener noreferrer">
+              <span class="cl-icon">🏙️</span>
+              <span class="cl-info">
+                <b>MicroMetropolis</b>
+                <small>Gra miejska w przeglądarce</small>
+              </span>
+              <span class="cl-arrow">↗</span>
+            </a>
+            <a class="credits-link-card" href="https://adamgithub2.github.io/pixelwalk/" target="_blank" rel="noopener noreferrer">
+              <span class="cl-icon">🚶</span>
+              <span class="cl-info">
+                <b>PixelWalk</b>
+                <small>Gra pixel-art</small>
+              </span>
+              <span class="cl-arrow">↗</span>
+            </a>
+            <a class="credits-link-card" href="https://adamgithub2.github.io/" target="_blank" rel="noopener noreferrer">
+              <span class="cl-icon">📄</span>
+              <span class="cl-info">
+                <b>CV / Portfolio</b>
+                <small>adamgithub2.github.io</small>
+              </span>
+              <span class="cl-arrow">↗</span>
+            </a>
+          </div>
+          <div class="credits-foot">© Adam Misiura · Świdnik Tycoon</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div id="toast-container"></div>
+  </div>
+
+  <script defer src="app.min.js"></script>
+</body>
+</html>

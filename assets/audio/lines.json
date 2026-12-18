@@ -1,0 +1,86 @@
+{
+  "welcome": {
+    "id": "welcome",
+    "mood": "happy",
+    "text": "Panie Prezydencie! Witam w ratuszu. Miasto czeka na pana pierwsze decyzje!",
+    "audio": "assets/audio/advisor_welcome.mp3"
+  },
+  "no_power": {
+    "id": "no_power",
+    "mood": "urgent",
+    "text": "Panie Prezydencie, w mieście brakuje prądu! Musimy jak najszybciej wybudować elektrownię.",
+    "audio": "assets/audio/advisor_no_power.mp3"
+  },
+  "no_hospital": {
+    "id": "no_hospital",
+    "mood": "urgent",
+    "text": "Panie Prezydencie, kolejki do lekarza są ogromne. Mieszkańcy pilnie potrzebują szpitala lub przychodni!",
+    "audio": "assets/audio/advisor_no_hospital.mp3"
+  },
+  "no_school": {
+    "id": "no_school",
+    "mood": "warn",
+    "text": "Panie Prezydencie, dzieci nie mają się gdzie uczyć. Przydałaby się szkoła albo przedszkole.",
+    "audio": "assets/audio/advisor_no_school.mp3"
+  },
+  "no_police": {
+    "id": "no_police",
+    "mood": "warn",
+    "text": "Panie Prezydencie, na ulicach robi się niespokojnie. Warto postawić komisariat albo straż pożarną.",
+    "audio": "assets/audio/advisor_no_police.mp3"
+  },
+  "high_tax": {
+    "id": "high_tax",
+    "mood": "urgent",
+    "text": "Panie Prezydencie, ludzie się denerwują! Podatki są za wysokie i nastroje w mieście spadają.",
+    "audio": "assets/audio/advisor_high_tax.mp3"
+  },
+  "no_jobs": {
+    "id": "no_jobs",
+    "mood": "warn",
+    "text": "Panie Prezydencie, rośnie bezrobocie. Wybudujmy nowe sklepy albo zakłady przemysłowe!",
+    "audio": "assets/audio/advisor_no_jobs.mp3"
+  },
+  "no_money": {
+    "id": "no_money",
+    "mood": "urgent",
+    "text": "Panie Prezydencie, budżet miasta jest na minusie! Musimy zwiększyć wpływy albo obniżyć wydatki.",
+    "audio": "assets/audio/advisor_no_money.mp3"
+  },
+  "no_road": {
+    "id": "no_road",
+    "mood": "warn",
+    "text": "Panie Prezydencie, część budynków nie ma dostępu do ulicy. Doprowadźmy tam drogę!",
+    "audio": "assets/audio/advisor_no_road.mp3"
+  },
+  "happy_city": {
+    "id": "happy_city",
+    "mood": "happy",
+    "text": "Panie Prezydencie, świetna robota! Obywatele są zachwyceni rozwojem naszego miasta!",
+    "audio": "assets/audio/advisor_happy_city.mp3"
+  },
+  "no_food": {
+    "id": "no_food",
+    "mood": "urgent",
+    "text": "Panie Prezydencie, w sklepach pustki! Mieszkańcom brakuje żywności, postawmy piekarnię, SAM albo targ.",
+    "audio": "assets/audio/advisor_no_food.mp3"
+  },
+  "no_workers": {
+    "id": "no_workers",
+    "mood": "warn",
+    "text": "Panie Prezydencie, w zakładach brakuje rąk do pracy! Wybudujmy więcej bloków lub kamienic dla nowych mieszkańców.",
+    "audio": "assets/audio/advisor_no_workers.mp3"
+  },
+  "high_pollution": {
+    "id": "high_pollution",
+    "mood": "urgent",
+    "text": "Panie Prezydencie, nad miastem wisi smog i zalegają śmieci! Postawmy wysypisko, oczyszczalnię albo parki.",
+    "audio": "assets/audio/advisor_high_pollution.mp3"
+  },
+  "loan_taken": {
+    "id": "loan_taken",
+    "mood": "happy",
+    "text": "Panie Prezydencie, kredyt z NBP wpłynął na konto miasta. Zainwestujmy go mądrze w dochodowe budynki!",
+    "audio": "assets/audio/advisor_loan_taken.mp3"
+  }
+}
