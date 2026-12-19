@@ -833,5 +833,65 @@
     "w": 640,
     "h": 338,
     "file": "assets/sprites/swidnik_lotnisko.png"
+  },
+  "shop_pewex_big": {
+    "w": 256,
+    "h": 154,
+    "file": "assets/sprites/shop_pewex_big.png"
+  },
+  "shop_spolem": {
+    "w": 256,
+    "h": 148,
+    "file": "assets/sprites/shop_spolem.png"
+  },
+  "rec_hotel_kawiarnia": {
+    "w": 256,
+    "h": 224,
+    "file": "assets/sprites/rec_hotel_kawiarnia.png"
+  },
+  "rec_hotel_restauracja": {
+    "w": 256,
+    "h": 193,
+    "file": "assets/sprites/rec_hotel_restauracja.png"
+  },
+  "shop_apteka": {
+    "w": 128,
+    "h": 104,
+    "file": "assets/sprites/shop_apteka.png"
+  },
+  "shop_kiosk_zielony": {
+    "w": 128,
+    "h": 100,
+    "file": "assets/sprites/shop_kiosk_zielony.png"
+  },
+  "shop_kiosk_zolty": {
+    "w": 128,
+    "h": 98,
+    "file": "assets/sprites/shop_kiosk_zolty.png"
+  },
+  "rec_trzepak": {
+    "w": 128,
+    "h": 85,
+    "file": "assets/sprites/rec_trzepak.png"
+  },
+  "gastro_zapiekanki": {
+    "w": 128,
+    "h": 106,
+    "file": "assets/sprites/gastro_zapiekanki.png"
+  },
+  "gastro_kurczak": {
+    "w": 128,
+    "h": 104,
+    "file": "assets/sprites/gastro_kurczak.png"
+  },
+  "gastro_knysza": {
+    "w": 128,
+    "h": 101,
+    "file": "assets/sprites/gastro_knysza.png"
+  },
+  "gastro_gofry": {
+    "w": 128,
+    "h": 107,
+    "file": "assets/sprites/gastro_gofry.png"
   }
 }
